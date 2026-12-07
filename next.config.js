@@ -20,6 +20,7 @@ module.exports = async () => {
     // Agent instructions live in CLAUDE.md; stop `next dev` from appending its own block to AGENTS.md
     agentRules: false,
     experimental: {
+      agentUpgrade: false,
       optimizePackageImports: [
         '@mantine/code-highlight',
         '@mantine/core',
