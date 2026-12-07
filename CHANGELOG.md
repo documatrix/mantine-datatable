@@ -3,6 +3,13 @@
 The following is a list of notable changes to the Mantine DataTable component.  
 Minor versions that are not listed in the changelog are bug fixes and small improvements.
 
+## [0.3.2](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.3.1...mantine-datatable-v0.3.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** upgrade dependencies and GitHub Actions ([#19](https://github.com/documatrix/mantine-datatable/issues/19)) ([daae3af](https://github.com/documatrix/mantine-datatable/commit/daae3af7385a3fc3092a8139f86e78b12bc952c9))
+
 ## [0.3.1](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.3.0...mantine-datatable-v0.3.1) (2026-11-14)
 
 
