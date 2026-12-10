@@ -81,7 +81,12 @@ export function formatFilterCondition(
   const { operator, value, negate } = condition;
 
   if (filter.type === 'custom' && filter.format) return filter.format(condition);
-  if (operator === 'empty') return negate ? texts.notEmpty : texts.empty;
+  if (operator === 'empty') {
+    const label =
+      filter.type === 'select' ? context.options?.find((option) => option.value === null)?.label : undefined;
+    if (label !== undefined) return negate ? ops.notEquals(label) : label;
+    return negate ? texts.notEmpty : texts.empty;
+  }
 
   const isDate = filter.type === 'date';
   const formatScalar = (scalar: DataTableFilterScalar) => formatFilterValue(scalar, filter, context);
