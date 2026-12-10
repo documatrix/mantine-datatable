@@ -56,7 +56,8 @@ export type DataTableFilterType = 'text' | 'number' | 'duration' | 'date' | 'boo
 
 export type DataTableFilterOption = {
   /**
-   * Option value. `null` stands for "no value" and is stored as an `empty` condition.
+   * Option value. `null` stands for "no value" and is stored as an `empty` condition, which pills and chips
+   * show with this option's label.
    */
   value: DataTableFilterScalar | null;
   /**
