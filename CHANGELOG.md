@@ -3,6 +3,13 @@
 The following is a list of notable changes to the Mantine DataTable component.  
 Minor versions that are not listed in the changelog are bug fixes and small improvements.
 
+## [0.3.3](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.3.2...mantine-datatable-v0.3.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* show the label of a select filter's null option in empty pills and chips ([#22](https://github.com/documatrix/mantine-datatable/issues/22)) ([e45052c](https://github.com/documatrix/mantine-datatable/commit/e45052cf3cffa9e39ba8e5a302c460af408212c8))
+
 ## [0.3.2](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.3.1...mantine-datatable-v0.3.2) (2026-12-07)
 
 
