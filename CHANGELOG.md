@@ -3,6 +3,13 @@
 The following is a list of notable changes to the Mantine DataTable component.  
 Minor versions that are not listed in the changelog are bug fixes and small improvements.
 
+## [0.4.0](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.3.3...mantine-datatable-v0.4.0) (2026-12-11)
+
+
+### Features
+
+* suggest negated select options in filter ([#24](https://github.com/documatrix/mantine-datatable/issues/24)) ([1defc8e](https://github.com/documatrix/mantine-datatable/commit/1defc8e55e6035f8683bf1393bf41bfc754381a5))
+
 ## [0.3.3](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.3.2...mantine-datatable-v0.3.3) (2026-12-10)
 
 
