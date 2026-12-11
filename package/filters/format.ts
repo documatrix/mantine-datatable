@@ -66,10 +66,8 @@ export function formatFilterValue(
   }
 }
 
-const quote = (text: string) => `“${text}”`;
-
 /**
- * Formats a condition for pills and chips, e.g. `contains “foo”`, `≥ 5`, `last month`, `last 7 days`.
+ * Formats a condition for pills and chips, e.g. `contains foo`, `≥ 5`, `last month`, `last 7 days`.
  */
 export function formatFilterCondition(
   condition: DataTableFilterCondition,
@@ -112,7 +110,7 @@ export function formatFilterCondition(
 
   const scalar = value as DataTableFilterScalar;
   const formatted = formatScalar(scalar);
-  const literal = quote(String(scalar));
+  const literal = String(scalar);
 
   switch (operator) {
     case 'contains':

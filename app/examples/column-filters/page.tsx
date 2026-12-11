@@ -74,7 +74,7 @@ export default async function ColumnFiltersExamplePage() {
       </Txt>
       <Txt>
         The state is plain JSON in the <Code>filters</Code> property, keyed by column. Plain conditions on a column are
-        combined with OR, negated ones with AND (“Toys or Games, but not Baby”), and different columns with AND. The
+        combined with OR, negated ones with AND ("Toys or Games, but not Baby"), and different columns with AND. The
         table below uses every filter type; scroll it sideways to reach them all.
       </Txt>
       <ColumnFiltersExample />
@@ -89,9 +89,9 @@ export default async function ColumnFiltersExamplePage() {
         <li>
           <Code>select</Code> (Department, Company, Sex): static <Code>options</Code> with optional counts, or{' '}
           <Code>loadOptions</Code> for distinct values from a server, called with the typed text and an{' '}
-          <Code>AbortSignal</Code>. Long lists show the first <Code>optionsLimit</Code> entries and a “Show all” entry.{' '}
-          <Code>allowCustomValues: false</Code> only accepts the options, and a <Code>null</Code> option value matches
-          empty cells.
+          <Code>AbortSignal</Code>. Long lists show the first <Code>optionsLimit</Code> entries and a "Show all" entry.{' '}
+          Static options are the only accepted values unless <Code>allowCustomValues</Code> is set; with{' '}
+          <Code>loadOptions</Code> typed text is accepted too. A <Code>null</Code> option value matches empty cells.
         </li>
         <li>
           <Code>number</Code> (Age): comparisons and ranges.
@@ -116,19 +116,19 @@ export default async function ColumnFiltersExamplePage() {
         </li>
       </UnorderedList>
       <Txt>
-        Every filter type supports “is empty” (<Code>=</Code>) and “is not empty” (<Code>!=</Code>). Restrict operators
+        Every filter type supports "is empty" (<Code>=</Code>) and "is not empty" (<Code>!=</Code>). Restrict operators
         with <Code>operators</Code>, change what a bare value means with <Code>defaultOperator</Code>, and point the
         filter at a computed value with <Code>getValue</Code> (Name, Age and Senior do).
       </Txt>
       <PageSubtitle value="Showing and editing filters" />
       <UnorderedList>
         <li>
-          <Code>filterDisplay=&quot;popover&quot;</Code> (default) edits filters in a popover from the header icon,
-          which shows how many conditions are active.
+          <Code>filterDisplay="popover"</Code> (default) edits filters in a popover from the header icon, which shows
+          how many conditions are active.
         </li>
         <li>
-          <Code>filterDisplay=&quot;row&quot;</Code> adds a row of filter inputs below the column titles, so entered
-          values stay visible next to their column.
+          <Code>filterDisplay="row"</Code> adds a row of filter inputs below the column titles, so entered values stay
+          visible next to their column.
         </li>
         <li>
           <Code>withFilterChips</Code> lists all active filters as chips below the header, including filters on columns

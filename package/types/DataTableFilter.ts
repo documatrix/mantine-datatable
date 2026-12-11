@@ -187,7 +187,7 @@ export type DataTableSelectFilter<T> = DataTableFilterBase<T> & {
   optionsLimit?: number;
   /**
    * If true, typed values that match no option are accepted as text conditions.
-   * @default true
+   * @default false with a non-empty static `options` list and no `loadOptions`, otherwise true
    */
   allowCustomValues?: boolean;
   /**

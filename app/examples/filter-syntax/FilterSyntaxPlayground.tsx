@@ -24,6 +24,7 @@ const FILTERS: Record<PlaygroundType, DataTableColumnFilter> = {
   boolean: { type: 'boolean' },
   select: {
     type: 'select',
+    allowCustomValues: true,
     options: [
       { value: 'open', label: 'Open' },
       { value: 'done', label: 'Done' },

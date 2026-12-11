@@ -104,6 +104,7 @@ export function DataTableFilterInput({
   const query = search.trim();
   const searchTerm = getFilterSearchTerm(query);
   const optionQuery = searchTerm.term.trim();
+  const listsOptions = searchTerm.plain || searchTerm.negate;
   const dropdownOpened = combobox.dropdownOpened;
 
   useEffect(() => {
@@ -149,17 +150,18 @@ export function DataTableFilterInput({
   const addToggle = (id: string, label: string, condition: DataTableFilterCondition, hint?: string) =>
     suggestions.push({ id, label, hint, conditions: [condition], toggle: true, checked: isActive(condition) });
 
-  const addOptions = (list: DataTableFilterOption[]) => {
+  const addOptions = (list: DataTableFilterOption[], negate = false) => {
     const visible = showAll ? list : list.slice(0, optionsLimit);
     hiddenCount = list.length - visible.length;
     visible.forEach((option, i) => {
-      const condition: DataTableFilterCondition =
+      const plain: DataTableFilterCondition =
         option.value === null ? { operator: 'empty' } : { operator: 'equals', value: option.value };
+      const condition = negate ? { ...plain, negate: true } : plain;
       addToggle(
         `o${i}`,
-        option.label ?? String(option.value),
+        negate ? describe(condition) : (option.label ?? String(option.value)),
         condition,
-        option.count === undefined ? undefined : String(option.count)
+        negate || option.count === undefined ? undefined : String(option.count)
       );
     });
   };
@@ -186,10 +188,14 @@ export function DataTableFilterInput({
       addToggle('not-empty', texts.notEmpty, { operator: 'empty', negate: true });
     }
   } else if (parsed) {
-    // Options only apply plain text; with a negation or operator, the typed condition is suggested instead.
-    if (options && searchTerm.plain) {
+    // Options apply plain text, or negated after a lone `!`; with an operator, the typed condition is
+    // suggested instead.
+    if (options && listsOptions) {
       const folded = foldText(optionQuery);
-      addOptions(options.filter((option) => foldText(option.label ?? String(option.value)).includes(folded)));
+      addOptions(
+        options.filter((option) => foldText(option.label ?? String(option.value)).includes(folded)),
+        searchTerm.negate
+      );
     }
     if (!parsed.error && parsed.conditions.length > 1) {
       suggestions.push({
@@ -218,7 +224,8 @@ export function DataTableFilterInput({
         }
         candidates.push({ ...condition, negate: true });
       }
-      if (!matchesOption(condition)) {
+      // An option the list above already offers is not suggested twice.
+      if (!(listsOptions && matchesOption(condition))) {
         candidates.forEach((candidate, i) => {
           suggestions.push({ id: `c${i}`, label: describe(candidate), conditions: [candidate] });
         });
@@ -380,7 +387,7 @@ export function DataTableFilterInput({
                 size={size}
                 className="mantine-datatable-filter-pill"
                 data-locked
-                title={`${describe(condition)} · ${texts.locked}`}
+                title={`${describe(condition)}\n${texts.locked}`}
               >
                 <IconLock /> {describe(condition)}
               </Pill>

@@ -50,14 +50,13 @@ export const columns: DataTableColumn<EmployeeRecord>[] = [
     width: 210,
     filter: { type: 'select', options: countBy(({ department }) => department.company.name) },
   },
-  // select that only accepts its options
+  // select with labelled options
   {
     accessor: 'sex',
     width: 130,
     render: ({ sex }) => (sex === 'male' ? 'Male' : 'Female'),
     filter: {
       type: 'select',
-      allowCustomValues: false,
       options: [
         { value: 'female', label: 'Female' },
         { value: 'male', label: 'Male' },
