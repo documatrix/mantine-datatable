@@ -379,20 +379,25 @@ function parseRangeScalar(
 /**
  * Returns the text to search options for: the literal text of the last token, without negation,
  * operator prefix, quotes and wildcards. `plain` is false when the input has several tokens or the token has
- * a negation or operator, since picking an option then wouldn't apply what was typed.
+ * a negation or operator, since picking an option then wouldn't apply what was typed. `negate` is true for
+ * a single token with a negation and no operator, where the options apply negated.
  */
-export function getFilterSearchTerm(input: string): { term: string; plain: boolean } {
+export function getFilterSearchTerm(input: string): { term: string; plain: boolean; negate: boolean } {
   const tokens = splitFilterInput(input);
   let rest = tokens[tokens.length - 1] ?? '';
   // Picking an option would drop the other typed tokens.
   let plain = tokens.length <= 1;
+  let negate = false;
   if (rest.startsWith('!')) {
+    negate = plain;
     plain = false;
     rest = rest.slice(1).trimStart();
   }
   const prefix = PREFIXES.find(([candidate]) => rest.startsWith(candidate));
   if (prefix) {
     if (prefix[0] !== '=') plain = false;
+    // `!=` alone means "is not empty", so an operator leaves the negated options out.
+    negate = false;
     rest = rest.slice(prefix[0].length).trimStart();
   }
   const parts = lex(rest) ?? lex(`${rest}"`) ?? [];
@@ -402,6 +407,7 @@ export function getFilterSearchTerm(input: string): { term: string; plain: boole
       .map((part) => (part as { literal: string }).literal)
       .join(''),
     plain,
+    negate,
   };
 }
 

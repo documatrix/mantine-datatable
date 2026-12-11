@@ -32,7 +32,7 @@ export default function FilterSyntaxPage() {
         </li>
         <li>
           <Code>!</Code> negates any condition: <Code>!foo</Code>, <Code>!=foo</Code>, <Code>!5..10</Code>,{' '}
-          <Code>!=</Code>.
+          <Code>!=</Code>. In a select filter, <Code>!</Code> lists the options in their negated form.
         </li>
         <li>
           <Code>=</Code> alone means “is empty”, <Code>!=</Code> alone “is not empty”.
