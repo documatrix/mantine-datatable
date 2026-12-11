@@ -13,7 +13,7 @@ export const DEFAULT_FILTER_TEXTS: DataTableFilterTexts = {
   removeCondition: (label) => `Remove ${label}`,
   showAll: (count) => `Show all ${count}`,
   addConditions: (count) => `Add ${count} conditions`,
-  hint: 'Enter adds · , separates · ! negates',
+  hint: 'Enter adds   , separates   ! negates',
   syntax: 'Syntax',
   helpHint: 'Click an example to try it.',
   openCalendar: 'Pick dates',

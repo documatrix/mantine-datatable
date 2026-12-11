@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { DataTableFilterInput, type DataTableFilterInputApi } from './DataTableFilterInput';
 import { DataTableFilterEditorContext, useDataTableFiltersContext } from './DataTableFilters.context';
 import type { DataTableResolvedFilter } from './filters/config';
+import { parseFilterInput } from './filters/syntax';
 import type { DataTableFilterCondition, DataTableFilterEditorRenderProps } from './types';
 
 export const FILTER_POPOVER_WIDTH = 360;
@@ -88,17 +89,19 @@ export function DataTableFilterEditor({ filter, close }: DataTableFilterEditorPr
             {helpOpened ? (
               <div className="mantine-datatable-filter-help">
                 <div className="mantine-datatable-filter-help-grid">
-                  {texts.help[filter.type].map(([example, description]) => (
-                    <div key={example} className="mantine-datatable-filter-help-row">
-                      <UnstyledButton
-                        className="mantine-datatable-filter-help-example"
-                        onClick={() => inputApi.current?.setText(example)}
-                      >
-                        {example}
-                      </UnstyledButton>
-                      <span className="mantine-datatable-filter-help-description">{description}</span>
-                    </div>
-                  ))}
+                  {texts.help[filter.type]
+                    .filter(([example]) => !parseFilterInput(example, filter, { texts }).error)
+                    .map(([example, description]) => (
+                      <div key={example} className="mantine-datatable-filter-help-row">
+                        <UnstyledButton
+                          className="mantine-datatable-filter-help-example"
+                          onClick={() => inputApi.current?.setText(example)}
+                        >
+                          {example}
+                        </UnstyledButton>
+                        <span className="mantine-datatable-filter-help-description">{description}</span>
+                      </div>
+                    ))}
                 </div>
                 <Text size="xs" c="dimmed">
                   {texts.helpHint}

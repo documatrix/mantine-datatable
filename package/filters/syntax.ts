@@ -234,6 +234,10 @@ export function formatDurationCompact(value: number, unit: DataTableDurationUnit
   return (value < 0 ? '-' : '') + parts.join(separator);
 }
 
+function allowsCustomValues(filter: { allowCustomValues?: boolean; options?: unknown[]; loadOptions?: unknown }) {
+  return filter.allowCustomValues ?? !(filter.options?.length && !filter.loadOptions);
+}
+
 function findOption(options: DataTableFilterOption[] | undefined, text: string) {
   if (!options) return undefined;
   const folded = foldText(text);
@@ -326,14 +330,14 @@ export function parseFilterToken(
 
   if (type === 'select' && !hasWildcard && (!state.operator || state.operator === 'equals')) {
     const literal = partsToLiteral(parts);
-    const option = findOption(options, literal);
+    const option = findOption(options ?? filter.options, literal);
     if (option) {
       return option.value === null ? check({ operator: 'empty' }) : check({ operator: 'equals', value: option.value });
     }
-    if (filter.allowCustomValues === false) return { error: errors.unknownOption };
+    if (!allowsCustomValues(filter)) return { error: errors.unknownOption };
     return check({ operator: 'equals', value: literal });
   }
-  if (type === 'select' && filter.allowCustomValues === false) return { error: errors.unknownOption };
+  if (type === 'select' && !allowsCustomValues(filter)) return { error: errors.unknownOption };
 
   if (state.operator && state.operator !== 'equals') {
     return check({ operator: state.operator, value: partsToLiteral(parts) });
@@ -380,7 +384,7 @@ function parseRangeScalar(
  * Returns the text to search options for: the literal text of the last token, without negation,
  * operator prefix, quotes and wildcards. `plain` is false when the input has several tokens or the token has
  * a negation or operator, since picking an option then wouldn't apply what was typed. `negate` is true for
- * a single token with a negation and no operator, where the options apply negated.
+ * a single token with a negation and no operator or wildcard, where the options apply negated.
  */
 export function getFilterSearchTerm(input: string): { term: string; plain: boolean; negate: boolean } {
   const tokens = splitFilterInput(input);
@@ -407,7 +411,7 @@ export function getFilterSearchTerm(input: string): { term: string; plain: boole
       .map((part) => (part as { literal: string }).literal)
       .join(''),
     plain,
-    negate,
+    negate: negate && !parts.some(isWildcard),
   };
 }
 

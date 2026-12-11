@@ -91,6 +91,7 @@
 .mantine-datatable-filter-hint {
   color: var(--mantine-color-dimmed);
   font-size: rem(11px);
+  white-space: pre-wrap;
 }
 
 .mantine-datatable-filter-editor {
@@ -218,10 +219,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 
-  & + &::before {
-    content: '·';
-    margin-right: rem(4px);
-    color: var(--mantine-color-dimmed);
+  & + & {
+    margin-left: rem(6px);
   }
 
   &[data-negate] {

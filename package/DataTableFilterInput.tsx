@@ -161,7 +161,7 @@ export function DataTableFilterInput({
         `o${i}`,
         negate ? describe(condition) : (option.label ?? String(option.value)),
         condition,
-        option.count === undefined ? undefined : String(option.count)
+        negate || option.count === undefined ? undefined : String(option.count)
       );
     });
   };
@@ -387,7 +387,7 @@ export function DataTableFilterInput({
                 size={size}
                 className="mantine-datatable-filter-pill"
                 data-locked
-                title={`${describe(condition)} · ${texts.locked}`}
+                title={`${describe(condition)}\n${texts.locked}`}
               >
                 <IconLock /> {describe(condition)}
               </Pill>

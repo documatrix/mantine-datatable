@@ -28,22 +28,22 @@ export default function FilterSyntaxPage() {
       <UnorderedList>
         <li>
           <Code>,</Code> separates conditions. Plain conditions are OR-ed, negated ones AND-ed: <Code>a, b, !c</Code>{' '}
-          means “a or b, but not c”.
+          means "a or b, but not c".
         </li>
         <li>
           <Code>!</Code> negates any condition: <Code>!foo</Code>, <Code>!=foo</Code>, <Code>!5..10</Code>,{' '}
           <Code>!=</Code>. In a select filter, <Code>!</Code> lists the options in their negated form.
         </li>
         <li>
-          <Code>=</Code> alone means “is empty”, <Code>!=</Code> alone “is not empty”.
+          <Code>=</Code> alone means "is empty", <Code>!=</Code> alone "is not empty".
         </li>
         <li>
           <Code>{'> >= < <='}</Code> compare, <Code>a..b</Code> is an inclusive range, <Code>a..</Code> and{' '}
           <Code>..b</Code> are open ranges. <Code>≥ ≤ ≠</Code> work too.
         </li>
         <li>
-          In text, <Code>*</Code> matches any characters and <Code>?</Code> one character. Quotes (
-          <Code>&quot;a, b*&quot;</Code>) or a backslash (<Code>a\*b</Code>) keep them literal.
+          In text, <Code>*</Code> matches any characters and <Code>?</Code> one character. Quotes (<Code>"a, b*"</Code>)
+          or a backslash (<Code>a\*b</Code>) keep them literal.
         </li>
       </UnorderedList>
       <PageSubtitle value="Playground" />
