@@ -5,17 +5,7 @@
  * Date operators compare against the whole period of the value (`2026-03` is the entire month).
  */
 export type DataTableFilterOperator =
-  | 'contains'
-  | 'startsWith'
-  | 'endsWith'
-  | 'equals'
-  | 'like'
-  | 'gt'
-  | 'gte'
-  | 'lt'
-  | 'lte'
-  | 'between'
-  | 'empty';
+  'contains' | 'startsWith' | 'endsWith' | 'equals' | 'like' | 'gt' | 'gte' | 'lt' | 'lte' | 'between' | 'empty';
 
 export type DataTableFilterScalar = string | number | boolean;
 
