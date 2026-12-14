@@ -246,7 +246,10 @@ export type DataTableFilterTexts = {
   removeCondition: (label: string) => string;
   showAll: (count: number) => string;
   addConditions: (count: number) => string;
-  hint: string;
+  /**
+   * Footer of the suggestion list: keys with what they do, or a plain string.
+   */
+  hint: string | [key: string, description: string][];
   syntax: string;
   helpHint: string;
   openCalendar: string;

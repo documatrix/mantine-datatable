@@ -125,8 +125,8 @@ export function formatFilterCondition(
       if (isDate) return negate ? texts.dateOperators.notEquals(formatted) : texts.dateOperators.equals(formatted);
       if (filter.type === 'boolean') return negate ? ops.notEquals(formatted) : formatted;
       if (filter.type === 'select') {
-        const label = context.options?.find((option) => option.value === scalar)?.label;
-        if (label !== undefined) return negate ? ops.notEquals(label) : label;
+        const option = context.options?.find((option) => option.value === scalar);
+        if (option) return negate ? ops.notEquals(option.label ?? literal) : (option.label ?? literal);
         return negate ? ops.notEquals(literal) : ops.equals(literal);
       }
       return negate

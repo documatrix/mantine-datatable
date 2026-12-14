@@ -9,6 +9,7 @@ import {
   UnstyledButton,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { Fragment } from 'react';
 import { DataTableFilterEditor, FILTER_POPOVER_WIDTH } from './DataTableFilterEditor';
 import { useDataTableFiltersContext } from './DataTableFilters.context';
 import { type DataTableResolvedFilter, getFallbackFilter, mergeOptions, resolveColumnFilters } from './filters/config';
@@ -71,20 +72,27 @@ function DataTableFilterChip({ filter, editable, conditions, lockedConditions }:
   const describe = (condition: DataTableFilterCondition) =>
     formatFilterCondition(condition, filter, { texts, locale, options });
   const locked = conditions.length === 0;
+  const separator = <span className="mantine-datatable-filter-chip-separator">,</span>;
 
   const content = (
     <>
       <span className="mantine-datatable-filter-chip-label">{filter.label}</span>
       {lockedConditions.map((condition, i) => (
-        <span key={`locked-${i}`} className="mantine-datatable-filter-chip-condition" data-locked title={texts.locked}>
-          <IconLock />
-          {describe(condition)}
-        </span>
+        <Fragment key={`locked-${i}`}>
+          {i > 0 ? separator : null}
+          <span className="mantine-datatable-filter-chip-condition" data-locked title={texts.locked}>
+            <IconLock />
+            {describe(condition)}
+          </span>
+        </Fragment>
       ))}
       {conditions.map((condition, i) => (
-        <span key={i} className="mantine-datatable-filter-chip-condition" data-negate={condition.negate || undefined}>
-          {describe(condition)}
-        </span>
+        <Fragment key={i}>
+          {i > 0 || lockedConditions.length ? separator : null}
+          <span className="mantine-datatable-filter-chip-condition" data-negate={condition.negate || undefined}>
+            {describe(condition)}
+          </span>
+        </Fragment>
       ))}
     </>
   );

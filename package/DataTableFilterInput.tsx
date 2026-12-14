@@ -52,6 +52,7 @@ const sameConditionText = (a: DataTableFilterCondition, b: DataTableFilterCondit
 
 export type DataTableFilterInputApi = {
   setText: (text: string) => void;
+  open: () => void;
 };
 
 export type DataTableFilterInputProps = {
@@ -349,6 +350,10 @@ export function DataTableFilterInput({
       inputRef.current?.focus();
       combobox.openDropdown();
     },
+    open: () => {
+      inputRef.current?.focus();
+      combobox.openDropdown();
+    },
   }));
 
   const editCondition = (index: number) => {
@@ -467,7 +472,16 @@ export function DataTableFilterInput({
           ) : null}
         </ComboboxOptions>
         {query && !error ? (
-          <ComboboxFooter className="mantine-datatable-filter-hint">{texts.hint}</ComboboxFooter>
+          <ComboboxFooter className="mantine-datatable-filter-hint">
+            {typeof texts.hint === 'string'
+              ? texts.hint
+              : texts.hint.map(([key, description]) => (
+                  <span key={key} className="mantine-datatable-filter-hint-item">
+                    <kbd className="mantine-datatable-filter-hint-key">{key}</kbd>
+                    {description}
+                  </span>
+                ))}
+          </ComboboxFooter>
         ) : null}
       </ComboboxDropdown>
     </Combobox>
