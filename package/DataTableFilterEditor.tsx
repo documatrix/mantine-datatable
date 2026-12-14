@@ -54,7 +54,10 @@ export function DataTableFilterEditor({ filter, close }: DataTableFilterEditorPr
                 variant={helpOpened ? 'light' : 'subtle'}
                 size="compact-xs"
                 aria-pressed={helpOpened}
-                onClick={toggleHelp}
+                onClick={() => {
+                  if (helpOpened && !hasPicker) inputApi.current?.open();
+                  toggleHelp();
+                }}
               >
                 {texts.syntax}
               </Button>

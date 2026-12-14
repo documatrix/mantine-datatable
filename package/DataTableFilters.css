@@ -92,6 +92,26 @@
   color: var(--mantine-color-dimmed);
   font-size: rem(11px);
   white-space: pre-wrap;
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(4px) rem(12px);
+}
+
+.mantine-datatable-filter-hint-item {
+  display: inline-flex;
+  align-items: center;
+  gap: rem(4px);
+}
+
+.mantine-datatable-filter-hint-key {
+  min-width: rem(16px);
+  padding: 0 rem(4px);
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-default-hover);
+  color: var(--mantine-color-text);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: inherit;
+  text-align: center;
 }
 
 .mantine-datatable-filter-editor {
@@ -219,10 +239,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 
-  & + & {
-    margin-left: rem(6px);
-  }
-
   &[data-negate] {
     color: var(--mantine-color-red-light-color);
   }
@@ -230,6 +246,10 @@
   &[data-locked] {
     color: var(--mantine-color-dimmed);
   }
+}
+
+.mantine-datatable-filter-chip-separator {
+  margin-left: rem(-4px);
 }
 
 .mantine-datatable-filter-chip-remove {
