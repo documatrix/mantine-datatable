@@ -3,6 +3,13 @@
 The following is a list of notable changes to the Mantine DataTable component.  
 Minor versions that are not listed in the changelog are bug fixes and small improvements.
 
+## [0.4.2](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.4.1...mantine-datatable-v0.4.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* separate filter chip conditions and show hint keys as tokens ([#28](https://github.com/documatrix/mantine-datatable/issues/28)) ([7597a52](https://github.com/documatrix/mantine-datatable/commit/7597a522f2158d35f2d07418b3ee6700ab143260))
+
 ## [0.4.1](https://github.com/documatrix/mantine-datatable/compare/mantine-datatable-v0.4.0...mantine-datatable-v0.4.1) (2026-12-13)
 
 
